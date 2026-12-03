@@ -1,0 +1,11 @@
+target/
+out/
+.git/
+.idea/
+.settings/
+*.iml
+.classpath
+.project
+src/main/resources/db.properties
+src/main/resources/payment.properties
+src/main/resources/google.properties
