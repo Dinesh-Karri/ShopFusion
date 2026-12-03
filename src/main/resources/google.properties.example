@@ -1,0 +1,11 @@
+# ==============================================================================
+# ShopFusion — Google OAuth 2.0 Configuration Example Template
+# ==============================================================================
+# Optional: Configure real Google Cloud OAuth 2.0 credentials to use live
+# Google Accounts redirects (https://accounts.google.com/o/oauth2/v2/auth).
+# When unconfigured, ShopFusion uses its built-in interactive Google Sign-In
+# account chooser flow.
+# ==============================================================================
+
+google.client.id=YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com
+google.client.secret=YOUR_GOOGLE_OAUTH_CLIENT_SECRET

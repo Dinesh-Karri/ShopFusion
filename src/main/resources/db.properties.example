@@ -1,0 +1,7 @@
+# ShopFusion Database Configuration Example Template
+# Copy to db.properties (git-ignored) and fill in your local MySQL credentials,
+# or set SF_DB_URL, SF_DB_USER, and SF_DB_PASSWORD environment variables.
+
+db.url=jdbc:mysql://localhost:3306/shopfusion?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=root
+db.password=YOUR_MYSQL_PASSWORD

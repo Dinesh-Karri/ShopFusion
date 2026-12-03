@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="exploded-war" build-on-make="true" name="shopfusion:war exploded">
+    <output-path>$PROJECT_DIR$/out/artifacts/shopfusion_war_exploded</output-path>
+    <root id="root">
+      <element id="module-output" name="ShopFusion" />
+    </root>
+  </artifact>
+</component>

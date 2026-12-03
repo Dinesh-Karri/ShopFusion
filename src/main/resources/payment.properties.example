@@ -1,0 +1,14 @@
+# ==============================================================================
+# ShopFusion — Razorpay Payment Configuration Example Template
+# ==============================================================================
+# IMPORTANT:
+# - DO NOT put real production or test secrets into version-controlled files.
+# - The preferred method for configuring credentials is via Environment Variables:
+#     export RAZORPAY_KEY_ID="rzp_test_..."
+#     export RAZORPAY_KEY_SECRET="..."
+# - Alternatively, you can copy this file to payment.properties (which is git-ignored)
+#   or pass as Java System Properties: -Drazorpay.key.id=... -Drazorpay.key.secret=...
+# ==============================================================================
+
+razorpay.key.id=YOUR_RAZORPAY_KEY_ID
+razorpay.key.secret=YOUR_RAZORPAY_KEY_SECRET

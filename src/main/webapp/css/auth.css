@@ -1,0 +1,537 @@
+/* =========================================================
+   SHOPFUSION — AUTHENTICATION (DESIGNCODE.IO AESTHETIC)
+   Theme Palette: ShopFusion Rose (#c45f68, #aa4d56) & Deep Slate Black (#000000, #08090d)
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --sf-bg: #040507;
+    --sf-card-bg: #090b10;
+    --sf-card-border: rgba(255, 255, 255, 0.08);
+    --sf-card-radius: 28px;
+    
+    --sf-primary: #c45f68;
+    --sf-primary-dark: #aa4d56;
+    --sf-primary-glow: rgba(196, 95, 104, 0.38);
+    
+    --sf-text-white: #ffffff;
+    --sf-text-muted: #7e8796;
+    --sf-text-subtle: #4b5563;
+    
+    --sf-input-bg: rgba(255, 255, 255, 0.045);
+    --sf-input-border: rgba(255, 255, 255, 0.1);
+    --sf-input-focus: #c45f68;
+    --sf-input-radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.sf-auth-body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: var(--sf-bg);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(196, 95, 104, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(30, 41, 59, 0.3) 0%, transparent 40%);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--sf-text-white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Floating Return to Store button */
+.sf-auth-back-link {
+    position: fixed;
+    top: 24px;
+    left: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sf-text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 8px 16px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    transition: all 0.25s ease;
+    z-index: 50;
+}
+
+.sf-auth-back-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateX(-3px);
+}
+
+.sf-auth-back-link svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Page Container */
+.sf-auth-page {
+    width: 100%;
+    padding: 40px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.sf-auth-container {
+    width: 100%;
+    max-width: 1060px;
+}
+
+/* Main Split Card (DesignCode 2-column modal) */
+.sf-auth-card {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    background: var(--sf-card-bg);
+    border: 1px solid var(--sf-card-border);
+    border-radius: var(--sf-card-radius);
+    box-shadow: 
+        0 40px 100px -20px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    min-height: 640px;
+}
+
+/* -------------------------------------------------------------
+   LEFT HERO PANEL (DesignCode Grayscale Cosmic Aesthetic)
+   ------------------------------------------------------------- */
+.sf-auth-hero-panel {
+    background: #08090d;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 48px 44px;
+    overflow: hidden;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Background visual: terrain + digital grid overlay */
+.sf-hero-graphic {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sf-hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 380px;
+    margin-bottom: 24px;
+}
+
+.sf-hero-title {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: #ffffff;
+    margin: 0 0 16px 0;
+}
+
+.sf-hero-desc {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--sf-text-muted);
+    margin: 0;
+}
+
+.sf-hero-footer {
+    position: relative;
+    z-index: 3;
+    padding-top: 16px;
+}
+
+.sf-hero-brand-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+/* -------------------------------------------------------------
+   RIGHT FORM PANEL (Form controls + curved wave lines)
+   ------------------------------------------------------------- */
+.sf-auth-form-panel {
+    background: #06070a;
+    padding: 48px 52px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Sweeping curved wave lines behind the form */
+.sf-form-wave-lines {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.85;
+}
+
+.sf-form-inner {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+/* Form Heading */
+.sf-form-header {
+    margin-bottom: 22px;
+}
+
+.sf-form-title {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+}
+
+.sf-form-subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--sf-text-muted);
+    margin: 0;
+}
+
+/* Pill Toggle Switch: [Sign in | Create account] */
+.sf-pill-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.sf-pill-switch {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 4px;
+}
+
+.sf-pill-btn {
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sf-text-muted);
+    text-decoration: none;
+    border-radius: 18px;
+    transition: all 0.2s ease;
+}
+
+.sf-pill-btn:hover {
+    color: #ffffff;
+}
+
+.sf-pill-btn.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Google Sign-In Button */
+.sf-btn-google {
+    width: 100%;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--sf-input-radius);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 18px;
+}
+
+.sf-btn-google:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.sf-btn-google svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* "OR" Divider Line */
+.sf-auth-divider {
+    display: flex;
+    align-items: center;
+    margin: 16px 0 20px 0;
+}
+
+.sf-auth-divider::before,
+.sf-auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sf-auth-divider span {
+    padding: 0 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Flash Alerts */
+.sf-auth-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 18px;
+}
+
+.sf-auth-alert svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.sf-auth-alert-error {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: #fca5a5;
+}
+
+.sf-auth-alert-success {
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    color: #86efac;
+}
+
+.sf-auth-alert-info {
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    color: #93c5fd;
+}
+
+/* Form Styles */
+.sf-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sf-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sf-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.sf-form-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sf-form-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.sf-forgot-link {
+    font-size: 12.5px;
+    color: var(--sf-text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.sf-forgot-link:hover {
+    color: var(--sf-primary);
+    text-decoration: underline;
+}
+
+/* Input Wrapper & Inputs */
+.sf-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--sf-input-bg);
+    border: 1px solid var(--sf-input-border);
+    border-radius: var(--sf-input-radius);
+    transition: all 0.2s ease;
+}
+
+.sf-input-wrap:focus-within {
+    border-color: var(--sf-primary);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 0 3px var(--sf-primary-glow);
+}
+
+.sf-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #ffffff;
+    font-family: inherit;
+}
+
+.sf-input::placeholder {
+    color: #475569;
+}
+
+.sf-toggle-pw {
+    position: absolute;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease;
+}
+
+.sf-toggle-pw:hover {
+    color: #cbd5e1;
+}
+
+.sf-toggle-pw svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Remember Me Checkbox */
+.sf-remember-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--sf-text-muted);
+    user-select: none;
+    cursor: pointer;
+}
+
+.sf-remember-row input[type="checkbox"] {
+    accent-color: var(--sf-primary);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+/* Submit Action Button (DesignCode pill button with ShopFusion color palette) */
+.sf-btn-submit {
+    height: 50px;
+    margin-top: 8px;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #c45f68 0%, #aa4d56 100%);
+    border: none;
+    border-radius: var(--sf-input-radius);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px var(--sf-primary-glow);
+    transition: all 0.25s ease;
+}
+
+.sf-btn-submit:hover {
+    background: linear-gradient(135deg, #d36b74 0%, #b8545e 100%);
+    box-shadow: 0 10px 30px rgba(196, 95, 104, 0.55);
+    transform: translateY(-1px);
+}
+
+.sf-btn-submit:active {
+    transform: translateY(0);
+}
+
+.sf-btn-submit svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s ease;
+}
+
+.sf-btn-submit:hover svg {
+    transform: translateX(3px);
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+    .sf-auth-card {
+        grid-template-columns: 1fr;
+    }
+
+    .sf-auth-hero-panel {
+        display: none;
+    }
+
+    .sf-auth-form-panel {
+        padding: 36px 24px;
+    }
+
+    .sf-form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .sf-auth-page {
+        padding: 16px 12px;
+    }
+
+    .sf-auth-form-panel {
+        padding: 26px 18px;
+    }
+}
